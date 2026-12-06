@@ -21,15 +21,19 @@ O Conecta Inclusão foi idealizado com o propósito de contribuir para uma socie
 O sistema foi organizado em áreas funcionais para atender diferentes necessidades:
 
 ### Oportunidades
+
 Área destinada à divulgação e ao gerenciamento de oportunidades, incluindo vagas de emprego e cursos. A interface apresenta filtros por tipo e localização, além de opções para visualizar e gerenciar os registros.
 
 ### Denúncias
+
 Área dedicada ao tema de denúncias dentro da plataforma.
 
 ### Gestão de Usuários
+
 Área administrativa para gerenciamento dos usuários da plataforma.
 
 ### Saúde e Bem-Estar
+
 Área voltada à temática da saúde, do bem-estar e ao acesso a informações relacionadas.
 
 ## Acessibilidade
@@ -43,6 +47,7 @@ A interface apresenta recursos voltados à acessibilidade, incluindo:
 ## Tecnologias utilizadas
 
 ### Backend
+
 - Java 17
 - Spring Boot 3
 - Spring MVC
@@ -53,6 +58,7 @@ A interface apresenta recursos voltados à acessibilidade, incluindo:
 - Maven
 
 ### Frontend
+
 - React 19
 - Vite
 - JavaScript
@@ -61,6 +67,7 @@ A interface apresenta recursos voltados à acessibilidade, incluindo:
 - Tailwind CSS
 
 ### Ferramentas
+
 - Docker
 - Postman
 - Git e GitHub
