@@ -1,5 +1,7 @@
 # Conecta Inclusão
 
+![Capa do Conecta Inclusão](docs/images/foto%20de%20capa.png)
+
 **Plataforma Full Stack voltada à inclusão social, acessibilidade e ampliação de oportunidades para pessoas com deficiência (PcD).**
 
 O **Conecta Inclusão** é um projeto desenvolvido para aproximar pessoas com deficiência de oportunidades profissionais, informações sobre saúde e bem-estar e recursos de apoio.
@@ -35,6 +37,26 @@ O sistema foi organizado em áreas funcionais para atender diferentes necessidad
 ### Saúde e Bem-Estar
 
 Área voltada à temática da saúde, do bem-estar e ao acesso a informações relacionadas.
+
+## Capturas de tela
+
+As imagens abaixo registram algumas das principais áreas da plataforma:
+
+### Oportunidades
+
+![Tela de oportunidades](docs/images/oportunidade.png)
+
+### Denúncias
+
+![Tela de denúncias](docs/images/denuncia.png)
+
+### Gestão de usuários
+
+![Tela de gestão de usuários](docs/images/gest%C3%A3o%20de%20usuario.png)
+
+### Saúde e bem-estar
+
+![Tela de saúde e bem-estar](docs/images/saudde%20e%20bem%20estar.png)
 
 ## Acessibilidade
 
