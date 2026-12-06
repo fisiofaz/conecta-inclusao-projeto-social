@@ -1,132 +1,166 @@
 # Conecta Inclusão
 
-O Conecta Inclusão é uma plataforma web que visa conectar pessoas com deficiência a oportunidades de emprego, recursos de saúde e bem-estar, e comunidades de apoio. O projeto busca promover a inclusão social e o crescimento profissional, alinhado com os Objetivos de Desenvolvimento Sustentável da ONU.
+**Plataforma web para promover inclusão social, acessibilidade e oportunidades para pessoas com deficiência (PcD).**
 
-## ✨ Objetivos do Projeto
+O Conecta Inclusão é um projeto Full Stack desenvolvido com o propósito de aproximar pessoas com deficiência de oportunidades de emprego, recursos de saúde e bem-estar e comunidades de apoio.
 
-- **ODS 3 (Saúde e Bem-estar):** Facilitar o acesso a recursos de saúde e bem-estar para pessoas com deficiência.
-- **ODS 8 (Trabalho Decente e Crescimento Econômico):** Conectar talentos com deficiência a vagas de emprego inclusivas.
-- **ODS 16 (Paz, Justiça e Instituições Eficazes):** Construir uma comunidade de apoio e fortalecer a inclusão social.
+A proposta é contribuir para uma sociedade mais inclusiva, conectando pessoas, oportunidades e informações por meio da tecnologia.
 
-## 🚀 Tecnologias Utilizadas
+## Objetivos do projeto
 
-Este projeto é dividido em duas partes principais: o backend e o frontend.
+O projeto está alinhado aos Objetivos de Desenvolvimento Sustentável (ODS) da Organização das Nações Unidas:
 
-**Backend:**
+- **ODS 3 — Saúde e Bem-estar:** facilitar o acesso a informações e recursos relacionados à saúde e ao bem-estar.
+- **ODS 8 — Trabalho Decente e Crescimento Econômico:** incentivar a inclusão profissional e o acesso a oportunidades de trabalho.
+- **ODS 16 — Paz, Justiça e Instituições Eficazes:** contribuir para uma sociedade mais inclusiva e com igualdade de oportunidades.
+
+## Tecnologias utilizadas
+
+O projeto possui uma arquitetura dividida em backend e frontend.
+
+### Backend
+
 - Java 17
 - Spring Boot 3
 - Spring MVC
 - Spring Data JPA
 - Spring Security
+- Spring Validation
 - PostgreSQL
+- Maven
 
-**Frontend:**
-- React
+### Frontend
+
+- React 19
 - Vite
+- JavaScript
 - Axios
 - React Router DOM
 - Tailwind CSS
 
-**Ferramentas e Infraestrutura:**
+### Ferramentas
+
 - Docker
-- Postman (para testes de API)
-- Git & GitHub
+- Postman
+- Git e GitHub
 
-## 📋 Pré-requisitos
+## Arquitetura do projeto
 
-Antes de começar, certifique-se de que você tem as seguintes ferramentas instaladas em sua máquina:
+A aplicação utiliza uma estrutura separada entre backend e frontend, permitindo a comunicação entre as camadas por meio de serviços e requisições HTTP.
 
-- [Java 17 (JDK)](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
-- [Maven](https://maven.apache.org/download.cgi)
-- [Node.js (versão 18 ou superior)](https://nodejs.org/en/)
-- [npm](https://www.npmjs.com/) ou [Yarn](https://yarnpkg.com/)
-- [Docker](https://www.docker.com/products/docker-desktop/) (recomendado para o banco de dados)
+```text
+conecta-inclusao-projeto-social/
+│
+├── backend/
+│   ├── src/
+│   └── pom.xml
+│
+├── conectainclusao-frontend/
+│   ├── src/
+│   └── package.json
+│
+└── README.md
+```
 
-## ⚙️ Como Executar o Projeto Localmente
+## Pré-requisitos
 
-Siga os passos abaixo para configurar e rodar o ambiente de desenvolvimento.
+Para executar o projeto localmente, é necessário ter instalado:
 
-### 1. Clone o Repositório
+- Java JDK 17
+- Maven
+- Node.js 18 ou superior
+- npm
+- Docker Desktop
+
+## Como executar o projeto
+
+### 1. Clonar o repositório
 
 ```bash
-git clone [https://github.com/fisiofaz/conecta-inclusao-projeto-social.git](https://github.com/fisiofaz/conecta-inclusao-projeto-social.git)
+git clone https://github.com/fisiofaz/conecta-inclusao-projeto-social.git
+
 cd conecta-inclusao-projeto-social
 ```
 
-### 2. Configurando o Banco de Dados (com Docker)
-A maneira mais fácil de rodar o banco de dados PostgreSQL é utilizando o Docker.
+### 2. Configurar o banco de dados
+
+Com o Docker em execução, crie um container PostgreSQL:
 
 ```bash
-docker run --name conecta-inclusao-db -e POSTGRES_USER=seu_usuario -e POSTGRES_PASSWORD=sua_senha -p 5432:5432 -d postgres
+docker run --name conecta-inclusao-db \
+  -e POSTGRES_USER=seu_usuario \
+  -e POSTGRES_PASSWORD=sua_senha \
+  -e POSTGRES_DB=conecta_inclusao \
+  -p 5432:5432 \
+  -d postgres:17
 ```
-Substitua ```seu_usuario``` e ```sua_senha``` pelas credenciais que desejar.
 
-### 3. Configurando o Backend
+Substitua as credenciais pelos valores desejados.
 
-#### 1. Navegue até a pasta do backend:
+### 3. Configurar o backend
+
+Acesse a pasta do backend:
+
 ```bash
 cd backend
 ```
 
-### 2. Configure as variáveis de ambiente. Renomeie o arquivo
-```application.properties.example``` para ```application.properties``` (ou crie um novo) e ajuste as configurações do banco de dados:
-```bash
-spring.datasource.url=jdbc:postgresql://localhost:5432/postgres
+Configure as propriedades de conexão com o banco de dados no arquivo `src/main/resources/application.properties`:
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/conecta_inclusao
 spring.datasource.username=seu_usuario
 spring.datasource.password=sua_senha
-spring.jpa.hibernate.ddl-auto=update
 ```
-Lembre-se de usar as mesmas credenciais que você configurou no Docker
 
-#### 3. Execute o projeto Spring Boot:
+Utilize as mesmas credenciais configuradas no container PostgreSQL.
+
+Execute o backend:
+
 ```bash
 mvn spring-boot:run
 ```
-O backend estará rodando em ```http://localhost:8080```.
 
-### 4. Configurando o Frontend
+O endereço padrão será:
 
-#### 1. Abra um novo terminal e navegue até a pasta do frontend:
+```text
+http://localhost:8080
+```
+
+### 4. Configurar o frontend
+
+Em outro terminal, acesse a pasta:
+
 ```bash
 cd conectainclusao-frontend
 ```
-#### 2. Instale as dependências:
+
+Instale as dependências:
+
 ```bash
 npm install
-# ou
-yarn install
 ```
-#### 3. Inicie o servidor de desenvolvimento:
+
+Inicie o servidor de desenvolvimento:
+
 ```bash
 npm run dev
-# ou
-yarn dev
-```
-O frontend estará acessível em ```http://localhost:3000``` (ou outra porta indicada no terminal).
-
-## 🗂️ Estrutura do Projeto
-
-```bash
-.
-├── backend/                   # Código-fonte do backend (Spring Boot)
-│   ├── src/
-│   └── pom.xml
-├── conectainclusao-frontend/  # Código-fonte do frontend (React)
-│   ├── src/
-│   └── package.json
-└── README.md                  # Este arquivo
 ```
 
-## 🤝 Como Contribuir
+O Vite exibirá no terminal o endereço local para acessar a aplicação.
 
-```bash
-Ficamos felizes com o seu interesse em contribuir! Em breve, adicionaremos um guia de contribuição (CONTRIBUTING.md) com mais detalhes sobre como você pode nos ajudar.
-```
+## Contribuição
 
-## 📄 Licença
+Este projeto foi desenvolvido como iniciativa de aprendizado e aplicação prática de conhecimentos em desenvolvimento Full Stack.
 
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+Sugestões e contribuições são bem-vindas.
+
+## Licença
+
+Este projeto está disponível sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais informações.
 
 ---
 
-**Desenvolvido por:** [Fábio André Zatta]
+**Desenvolvido por Fábio André Zatta**
+
+[GitHub](https://github.com/fisiofaz)
